@@ -15,7 +15,8 @@ export default function Home() {
           data-testid="week-0-line"
           className="bg-secondary text-secondary-foreground rounded-lg px-4 py-2"
         >
-          Week 0 check-in: Hello from Copper State Labs!
+          Week 0 check-in: Just working on installing everything and getting it
+          set up. I&apos;m looking forward to working on the project!
         </p>
       </main>
       <SiteFooter />
