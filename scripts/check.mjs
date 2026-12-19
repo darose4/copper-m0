@@ -22,7 +22,7 @@ if (paths.length === 0) {
 
 const output = join(mkdtempSync(join(tmpdir(), "check-")), "results.json");
 spawnSync(
-  "npx",
+  process.platform === "win32" ? "npx.cmd" : "npx",
   [
     "vitest",
     "run",
@@ -32,7 +32,10 @@ spawnSync(
     `--outputFile=${output}`,
     ...paths,
   ],
-  { stdio: ["ignore", "ignore", "inherit"] },
+  {
+    stdio: ["ignore", "ignore", "inherit"],
+    shell: process.platform === "win32",
+  },
 );
 if (!existsSync(output)) {
   console.error(
